@@ -33,10 +33,29 @@ body{
 body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(#d99aaa 1px,transparent 1px);background-size:24px 24px}
 .screen{display:none;min-height:100vh;padding:28px 18px;position:relative}.screen.active{display:flex;align-items:center;justify-content:center}
 .wrap{width:min(920px,100%);margin:auto;text-align:center;position:relative;z-index:1}
-.eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:.7rem;color:#a45c70;font-weight:700}
+#welcome .eyebrow{
+    font-size:32px !important;
+    font-weight:900 !important;
+    color:#B83250 !important;
+    letter-spacing:2px !important;
+}
 h1,h2,.script{font-family:'Playfair Display',serif}
-h1{font-size:clamp(2.5rem,7vw,5rem);line-height:1.04;margin:12px 0;color:var(--wine)}
-.subtitle{font-size:1rem;color:#865866;line-height:1.7}
+h1{
+    font-size:clamp(3rem,8vw,5.8rem);
+    line-height:1.1;
+    margin:16px 0;
+    color:#B83250;
+    font-weight:800;
+    text-shadow:2px 3px 5px #542d3b25;
+}
+.subtitle{
+    font-size:1.8rem;
+    line-height:1.7;
+    color:#8F3048;
+    font-weight:800;
+    max-width:750px;
+    margin:20px auto;
+}
 .envelope-area{margin:34px auto 22px;max-width:390px;cursor:pointer;filter:drop-shadow(0 18px 25px #9e52652b);transition:transform .25s}
 .envelope-area:hover{transform:translateY(-5px)}
 .envelope{
@@ -141,7 +160,7 @@ textarea{
     min-height:220px;
     resize:vertical;
     border:1px dashed #B83250;
-    border:none;
+    border:none;    
     padding:16px;
     background:#F7E8CF;
     color:#613849;
@@ -149,7 +168,14 @@ textarea{
     outline-color:#c56b83;
     box-sizing:border-box;
 }
-.note{font-size:.78rem;color:#9b7180;text-align:center;margin:12px 0 0}
+.note{
+    font-size:1rem;
+    color:#922D4B;
+    text-align:center;
+    margin:16px 0 0;
+    font-weight:500;
+    line-height:1.6;
+}
 .topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:25px}
 .topline .brand{font-family:'Playfair Display';font-size:1.45rem;color:var(--wine)}
 .progress{font-size:.8rem;color:#986273;background:#fff9;border:1px solid #efd6dd;padding:9px 13px;border-radius:30px}
@@ -243,13 +269,16 @@ textarea{
 
 .envelope.open .seal{
     opacity:0;
+}.note{
+    font-size:18px !important;
+    color:#B83250 !important;
+    font-weight:700 !important;
 }</style>
 </head>
 <body>
 <section id="welcome" class="screen active"><div class="wrap">
- <div class="eyebrow">Una pequeña sorpresa de diciembre</div>
- <h1>24 días,<br>24 sorpresas</h1>
- <p class="subtitle">Hay algo aquí esperándote…<br>pero primero, tienes una cartita hecha por ....</p>
+<div class="eyebrow" style="font-size:25px !important; color:#000000 !important; font-weight:900 !important;">Una pequeña sorpresa de diciembre</div> <h1>24 días,<br>24 sorpresas</h1>
+ <p class="subtitle"style="font-size:25px !important; color:#000000 !important; font-weight:900 !important;">Olii amor, aquí hay unas sorpresas esperándote...<br>pero primero, tienes que leer una cartita hecha por mi.</p>
  <div class="envelope-area" id="envelopeArea" onclick="openEnvelope()">
   <div class="envelope" id="envelope">
     <div class="deer">
@@ -299,8 +328,7 @@ textarea{
     <div class="seal"></div>
 </div>
  </div>
- <div class="tap" id="tapText">Pulsa el sobre para abrirlo</div>
-</div></section>
+<div class="tap" id="tapText" style="font-size:22px !important; font-weight:900 !important; color:#000000 !important;">Pulsa el sobre para abrirlo</div></div></section>
 
 <section id="letter" class="screen"><div class="wrap">
  <div class="eyebrow">Para ti, con cariño</div>
@@ -324,7 +352,7 @@ textarea{
 </div></div>
 <script>
 // PERSONALIZA AQUÍ: escribe tu carta entre las comillas de LETTER.
-const LETTER = `oliiii amor 
+const LETTER = `oliiii amol 
 Si estás leyendo esto, significa que estás a punto de comenzar algo que preparé especialmente para ti.
 Quizás te preguntes qué es todo esto, pero quiero que lo descubras poquito a poquito.
 Preparé 24 días, 24 sorpresas y, sobre todo, 24 pequeñas razones para sacarte una sonrisa.
@@ -333,7 +361,7 @@ No necesitas hacer nada más que disfrutarlo. Quiero que cada vez que abras una 
 Puede que no todo sea perfecto, pero cada detalle está hecho con mucho cariño y pensando en ti.
 Así que prepárate, porque tenemos 24 días por delante.
 Sé que no es el mejor regalo del mundo, pero está hecho con todo mi corazón y sufrimiento JAJAJAJA aprendí a programar para hacer esto solo por ti.
-Solo recuerda que te amo muchisisisisimo mi amor.`;
+Solo recuerda que te amo muchisisisisimo mi amol.`;
 // PERSONALIZA AQUÍ: cambia título y mensaje de cada una de las 24 sorpresas.
 const surprises = [
  ["Un mensajito","Hoy solo quiero recordarte que eres alguien muy especial para mí. ❤️"],
