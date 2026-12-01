@@ -273,9 +273,7 @@ textarea{
     font-size:18px !important;
     color:#B83250 !important;
     font-weight:700 !important;
-}/* ===== REGALO NAVIDEÑO ===== */
-
-#giftStage {
+}#giftStage {
     padding: 25px 10px;
     text-align: center;
 }
@@ -304,7 +302,6 @@ textarea{
     background: linear-gradient(135deg, #e94b52, #a81728);
     border-radius: 5px 5px 12px 12px;
     box-shadow: 0 15px 25px #0003;
-    overflow: visible;
 }
 
 .gift-ribbon {
@@ -315,16 +312,6 @@ textarea{
     background: linear-gradient(90deg, #d5a32e, #ffe28a, #c18a1b);
 }
 
-.gift-box::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 18px;
-    background: #ff7777;
-}
-
 .gift-lid {
     position: absolute;
     top: 25px;
@@ -333,7 +320,6 @@ textarea{
     height: 42px;
     border-radius: 7px;
     background: linear-gradient(135deg, #ff666b, #b51d30);
-    box-shadow: 0 5px 10px #0003;
     z-index: 3;
     transition: transform 1s ease;
     transform-origin: left bottom;
@@ -353,16 +339,10 @@ textarea{
     top: -35px;
     left: 75px;
     font-size: 48px;
-    transition: 0.6s;
 }
 
 .gift.opened .gift-lid {
     transform: translate(25px, -110px) rotate(-25deg);
-}
-
-.gift.opened .gift-bow {
-    transform: translateY(-100px) rotate(35deg);
-    opacity: 0;
 }
 
 .gift-hint {
@@ -370,42 +350,6 @@ textarea{
     color: #a52b35;
     font-size: 15px;
     font-weight: bold;
-}
-
-#giftContent {
-    animation: giftReveal 1.2s cubic-bezier(.16,1,.3,1) both;
-    transform-origin: center;
-}
-
-@keyframes giftReveal {
-    0% {
-        opacity: 0;
-        transform: translateY(60px) scale(0.65);
-        filter: blur(12px);
-    }
-
-    60% {
-        opacity: 1;
-        transform: translateY(-8px) scale(1.08);
-        filter: blur(0);
-    }
-
-    100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-        filter: blur(0);
-    }
-}
-
-@keyframes giftReveal {
-    from {
-        opacity: 0;
-        transform: translateY(25px) scale(0.9);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
 }</style>
 </head>
 <body>
@@ -499,6 +443,8 @@ textarea{
         </div>
 
         <div id="giftContent" style="display:none">
+            <img id="surpriseImage" src="./foto-dia-1.png" alt="Nuestra primera foto juntos">
+            
             <div class="modal-day" id="modalDay">Día 1</div>
             <h2 id="modalTitle">Una sorpresa</h2>
             <p id="modalText"></p>
@@ -521,7 +467,7 @@ Sé que no es el mejor regalo del mundo, pero está hecho con todo mi corazón y
 Solo recuerda que te amo muchisisisisimo mi amol.`;
 // PERSONALIZA AQUÍ: cambia título y mensaje de cada una de las 24 sorpresas.
 const surprises = [
- ["Un mensajito","Hoy solo quiero recordarte que eres alguien muy especial para mí. ❤️"],
+ ["RECUERDO","¿Recuerdas este dia?, JAJAJAJA nuestra primera foto juntos y hoy por ser primer dia queria recordar eso, sé que no es el mejor regalo para empezar el mes, pero es algo muy significativo para mi."],
  ["Un recuerdo","Piensa en uno de nuestros momentos favoritos. Yo guardo muchos."],
  ["Una canción","Hoy te dedico una canción. Cuando la escuches, acuérdate de mí."],
  ["Una razón","Me encanta compartir mis días contigo."],
@@ -564,7 +510,8 @@ function openEnvelope(){
 }
 function showCalendar(){show('calendar');render()}
 function todayIndex(){const now=new Date();if(now.getFullYear()<2026||now.getMonth()<11)return 0;if(now.getFullYear()>2026)return 24;if(now.getMonth()>11)return 24;return Math.min(24,now.getDate())}
-function render(){const max=24,grid=document.getElementById('grid');grid.innerHTML='';let count=0; surprises.forEach((s,i)=>{const day=i+1,unlocked=day<=max,btn=document.createElement('button');btn.className='door'+(unlocked?' opened':'');btn.disabled=!unlocked;btn.innerHTML=`<strong>${String(day).padStart(2,'0')}</strong><span>${unlocked?'ABRIR':'CERRADO'}</span>`;if(unlocked){count++;btn.onclick=()=>openSurprise(i)}else btn.title='Disponible el '+day+' de diciembre';grid.appendChild(btn)});
+function render(){const max=todayIndex(),grid=document.getElementById('grid');grid.innerHTML='';let count=0;
+ surprises.forEach((s,i)=>{const day=i+1,unlocked=day<=max,btn=document.createElement('button');btn.className='door'+(unlocked?' opened':'');btn.disabled=!unlocked;btn.innerHTML=`<strong>${String(day).padStart(2,'0')}</strong><span>${unlocked?'ABRIR':'CERRADO'}</span>`;if(unlocked){count++;btn.onclick=()=>openSurprise(i)}else btn.title='Disponible el '+day+' de diciembre';grid.appendChild(btn)});
  document.getElementById('progress').textContent=count+' de 24 sorpresas disponibles'}
 let currentSurprise = 0;
 
