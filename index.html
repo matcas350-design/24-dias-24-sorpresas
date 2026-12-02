@@ -350,6 +350,15 @@ textarea{
     color: #a52b35;
     font-size: 15px;
     font-weight: bold;
+}#surpriseImage {
+    display: block;
+    width: 100%;
+    max-width: 280px;
+    max-height: 300px;
+    height: auto;
+    object-fit: contain;
+    margin: 15px auto;
+    border-radius: 12px;
 }</style>
 </head>
 <body>
@@ -468,7 +477,7 @@ Solo recuerda que te amo muchisisisisimo mi amol.`;
 // PERSONALIZA AQUÍ: cambia título y mensaje de cada una de las 24 sorpresas.
 const surprises = [
  ["RECUERDO","¿Recuerdas este dia?, JAJAJAJA nuestra primera foto juntos y hoy por ser primer dia queria recordar eso, sé que no es el mejor regalo para empezar el mes, pero es algo muy significativo para mi."],
- ["Un recuerdo","Piensa en uno de nuestros momentos favoritos. Yo guardo muchos."],
+ ["Un recuerdo","A veces me pongo a pensar en todos los momentos que hemos compartido y en lo bonito que es tener recuerdos contigo. Me gusta recordar nuestras conversaciones, nuestras risas, las bromas y hasta esos pequeños momentos que quizás parecen insignificantes, pero que para mí tienen mucho valor. No sé cuántos recuerdos más nos esperan, pero sí sé que quiero seguir creando muchos más contigo.."],
  ["Una canción","Hoy te dedico una canción. Cuando la escuches, acuérdate de mí."],
  ["Una razón","Me encanta compartir mis días contigo."],
  ["Un deseo","Ojalá hoy tengas un día bonito y lleno de sonrisas."],
@@ -509,7 +518,20 @@ function openEnvelope(){
     setTimeout(()=>show('letter'),650);
 }
 function showCalendar(){show('calendar');render()}
-function todayIndex(){const now=new Date();if(now.getFullYear()<2026||now.getMonth()<11)return 0;if(now.getFullYear()>2026)return 24;if(now.getMonth()>11)return 24;return Math.min(24,now.getDate())}
+function todayIndex(){
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = now.getMonth();
+    const day = now.getDate();
+
+    if (year < 2026) return 0;
+    if (year === 2026 && month < 11) return 0;
+    if (year === 2026 && month === 11 && day < 3) return 0;
+    if (year === 2026 && month > 11) return 24;
+    if (year > 2026) return 24;
+
+    return Math.min(24, day - 2);
+}
 function render(){const max=todayIndex(),grid=document.getElementById('grid');grid.innerHTML='';let count=0;
  surprises.forEach((s,i)=>{const day=i+1,unlocked=day<=max,btn=document.createElement('button');btn.className='door'+(unlocked?' opened':'');btn.disabled=!unlocked;btn.innerHTML=`<strong>${String(day).padStart(2,'0')}</strong><span>${unlocked?'ABRIR':'CERRADO'}</span>`;if(unlocked){count++;btn.onclick=()=>openSurprise(i)}else btn.title='Disponible el '+day+' de diciembre';grid.appendChild(btn)});
  document.getElementById('progress').textContent=count+' de 24 sorpresas disponibles'}
