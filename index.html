@@ -359,6 +359,31 @@ textarea{
     object-fit: contain;
     margin: 15px auto;
     border-radius: 12px;
+}#poemPage {
+    width: 100%;
+    max-width: 280px;
+    max-height: 380px;
+    object-fit: contain;
+    display: block;
+    margin: 15px auto;
+    border-radius: 8px;
+}#reinaPage {
+    width: 100%;
+    max-width: 280px;
+    max-height: 380px;
+    object-fit: contain;
+    display: block;
+    margin: 15px auto;
+    border-radius: 8px;
+}
+
+.poem-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin: 15px auto;
+    flex-wrap: wrap;
 }</style>
 </head>
 <body>
@@ -366,8 +391,7 @@ textarea{
 <div class="eyebrow" style="font-size:24px !important; color:#f7f7f7 !important; font-weight:900 !important;">Una pequeña sorpresa de diciembre</div> <h1>24 días,<br>24 sorpresas</h1>
  <p class="subtitle"style="font-size:24px !important; color:#f7f7f7  !important; font-weight:900 !important;">Olii amor, aquí hay unas sorpresas esperándote...<br>pero primero, tienes que leer una cartita hecha por mi.</p>
  <div class="envelope-area" id="envelopeArea" onclick="openEnvelope()">
-  <div class="envelope" id="envelope">
-    <div class="deer">
+<div class="envelope" id="envelope" onclick="openEnvelope()">    <div class="deer">
         <svg viewBox="0 0 220 190" xmlns="http://www.w3.org/2000/svg">
 
             <!-- Astas -->
@@ -457,6 +481,24 @@ textarea{
             <div class="modal-day" id="modalDay">Día 1</div>
             <h2 id="modalTitle">Una sorpresa</h2>
             <p id="modalText"></p>
+            <div id="poemViewer" style="display:none">
+    <img id="poemPage" src="./poema-1.webp.png" alt="Página del poema">
+
+    <div class="poem-controls">
+        <button class="btn" onclick="changePoemPage(-1)">❮ Anterior</button>
+        <span id="poemPageLabel">1 / 6</span>
+        <button class="btn" onclick="changePoemPage(1)">Siguiente ❯</button>
+    </div>
+</div>
+<div id="reinaViewer" style="display:none">
+    <img id="reinaPage" src="./reina-1.png" alt="Página de Reina Pepiada">
+
+    <div class="poem-controls">
+        <button class="btn" onclick="changeReinaPage(-1)">❮ Anterior</button>
+        <span id="reinaPageLabel">1 / 11</span>
+        <button class="btn" onclick="changeReinaPage(1)">Siguiente ❯</button>
+    </div>
+</div>
             <button class="btn" onclick="closeModal()">Cerrar ♥</button>
         </div>
 
@@ -477,9 +519,7 @@ Solo recuerda que te amo muchisisisisimo mi amol.`;
 // PERSONALIZA AQUÍ: cambia título y mensaje de cada una de las 24 sorpresas.
 const surprises = [
  ["RECUERDO","¿Recuerdas este dia?, JAJAJAJA nuestra primera foto juntos y hoy por ser primer dia queria recordar eso, sé que no es el mejor regalo para empezar el mes, pero es algo muy significativo para mi."],
- ["Un recuerdo","A veces me pongo a pensar en todos los momentos que hemos compartido y en lo bonito que es tener recuerdos contigo. Me gusta recordar nuestras conversaciones, nuestras risas, las bromas y hasta esos pequeños momentos que quizás parecen insignificantes, pero que para mí tienen mucho valor. No sé cuántos recuerdos más nos esperan, pero sí sé que quiero seguir creando muchos más contigo.."],
- ["Una canción","Hoy te dedico una canción. Cuando la escuches, acuérdate de mí."],
- ["Una razón","Me encanta compartir mis días contigo."],
+["Entre versos y sentimientos", "Hay palabras que a veces no sé cómo decirte, así que decidí escribirlas para ti. Espero que cada verso te recuerde lo especial que eres para mí. ❤️"], ["Una razón","Me encanta compartir mis días contigo."],
  ["Un deseo","Ojalá hoy tengas un día bonito y lleno de sonrisas."],
  ["Un mini reto","Mándame una foto de algo que te haya hecho sonreír hoy."],
  ["Un abrazo pendiente","Te debo un abrazo de esos que duran un poquito más."],
@@ -504,18 +544,22 @@ const surprises = [
 document.getElementById('letterText').value=LETTER;
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active')}
 function openEnvelope(){
-    const e=document.getElementById('envelope');
-    e.classList.add('open');
-
-    document.getElementById('tapText').textContent='Abriendo tu cartita…';
-
+    const e = document.getElementById('envelope');
     const song = document.getElementById('christmasSong');
+
+    e.classList.add('open');
+    document.getElementById('tapText').textContent = 'Abriendo tu cartita…';
+
+    song.currentTime = 0;
     song.volume = 0.5;
+
     song.play().catch(error => {
-        console.log('No se pudo iniciar la música:', error);
+        console.log('Error al reproducir Mariah Carey:', error);
     });
 
-    setTimeout(()=>show('letter'),650);
+    setTimeout(function(){
+        show('letter');
+    }, 650);
 }
 function showCalendar(){show('calendar');render()}
 function todayIndex(){
@@ -526,29 +570,29 @@ function todayIndex(){
 
     if (year < 2026) return 0;
     if (year === 2026 && month < 11) return 0;
-    if (year === 2026 && month === 11 && day < 3) return 0;
-    if (year === 2026 && month > 11) return 24;
-    if (year > 2026) return 24;
+    if (year === 2026 && month === 11) {
+        return Math.min(24, day);
+    }
 
-    return Math.min(24, day - 2);
+    return 24;
 }
-function render(){const max=todayIndex(),grid=document.getElementById('grid');grid.innerHTML='';let count=0;
- surprises.forEach((s,i)=>{const day=i+1,unlocked=day<=max,btn=document.createElement('button');btn.className='door'+(unlocked?' opened':'');btn.disabled=!unlocked;btn.innerHTML=`<strong>${String(day).padStart(2,'0')}</strong><span>${unlocked?'ABRIR':'CERRADO'}</span>`;if(unlocked){count++;btn.onclick=()=>openSurprise(i)}else btn.title='Disponible el '+day+' de diciembre';grid.appendChild(btn)});
- document.getElementById('progress').textContent=count+' de 24 sorpresas disponibles'}
-let currentSurprise = 0;
-
 function openSurprise(i) {
+    if (i === 1 || i === 2) {
+    const christmasSong = document.getElementById('christmasSong');
+    christmasSong.pause();
+    christmasSong.currentTime = 0;
+}
     currentSurprise = i;
 
     document.getElementById('gift').classList.remove('opened');
     document.getElementById('giftStage').style.display = 'block';
     document.getElementById('giftContent').style.display = 'none';
 
-    document.getElementById('giftHint').textContent = 'Pulsa el regalo para abrirlo';
+    document.getElementById('giftHint').textContent =
+        'Pulsa el regalo para abrirlo';
 
     document.getElementById('modal').classList.add('show');
 }
-
 function revealGift(event) {
     event.stopPropagation();
 
@@ -558,8 +602,214 @@ function revealGift(event) {
 
     gift.classList.add('opened');
 
-    document.getElementById('giftHint').textContent = '¡Tu sorpresa está aquí! ❤️';
+    document.getElementById('giftHint').textContent =
+        '¡Tu sorpresa está aquí! ❤️';
 
+    setTimeout(() => {
+        document.getElementById('giftStage').style.display = 'none';
+
+        document.getElementById('modalDay').textContent =
+            'Día ' + (currentSurprise + 1);
+
+        document.getElementById('modalTitle').textContent =
+            surprises[currentSurprise][0];
+
+        document.getElementById('modalText').textContent =
+            surprises[currentSurprise][1];
+
+        const isPoem = currentSurprise === 2;
+        const isReina = currentSurprise === 1;
+        console.log('Índice al revelar:', currentSurprise);
+        console.log('¿Es Reina Pepiada?', isReina);
+
+        document.getElementById('poemViewer').style.display =
+            isPoem ? 'block' : 'none';
+
+        document.getElementById('reinaViewer').style.display =
+            isReina ? 'block' : 'none';
+
+        document.getElementById('surpriseImage').style.display =
+            (isPoem || isReina) ? 'none' : 'block';
+
+        document.getElementById('modalText').style.display =
+            (isPoem || isReina) ? 'none' : 'block';
+
+        if (isPoem) {
+            currentPoemPage = 1;
+            document.getElementById('poemPage').src = './poema-1.webp.png';
+            document.getElementById('poemPageLabel').textContent = '1 / 6';
+        }
+
+        if (isReina) {
+            currentReinaPage = 1;
+            document.getElementById('reinaPage').src = './reina-1.png';
+            document.getElementById('reinaPageLabel').textContent = '1 / 11';
+        }
+
+        document.getElementById('giftContent').style.display = 'block';
+        console.log('Imagen del regalo:', document.getElementById('surpriseImage').style.display);
+        console.log('Visor Reina:', document.getElementById('reinaViewer').style.display);
+        console.log('Título:', document.getElementById('modalTitle').textContent);
+
+    }, 1100);
+}
+function render() {
+    const max = todayIndex();
+    const grid = document.getElementById('grid');
+    grid.innerHTML = '';
+    let count = 0;
+
+    surprises.forEach((s, i) => {
+        const day = i + 1;
+        const unlocked = day <= max;
+        const btn = document.createElement('button');
+
+        btn.className = 'door' + (unlocked ? ' opened' : '');
+        btn.disabled = !unlocked;
+        btn.innerHTML = `<strong>${String(day).padStart(2, '0')}</strong><span>${unlocked ? 'ABRIR' : 'CERRADO'}</span>`;
+
+        if (unlocked) {
+            count++;
+            btn.onclick = () => openSurprise(i);
+        } else {
+            btn.title = 'Disponible el ' + day + ' de diciembre';
+        }
+
+        grid.appendChild(btn);
+    });
+
+    document.getElementById('progress').textContent =
+        count + ' de 24 sorpresas disponibles';
+}
+let currentSurprise = 0;
+
+function openSurprise(i) {
+    currentSurprise = i;
+    console.log('Sorpresa seleccionada:', currentSurprise);
+    if (i === 1 || i === 2) {
+        const christmasSong = document.getElementById('christmasSong');
+        christmasSong.pause();
+        christmasSong.currentTime = 0;
+    }
+
+    document.getElementById('gift').classList.remove('opened');
+    document.getElementById('giftStage').style.display = 'block';
+    document.getElementById('giftContent').style.display = 'none';
+
+    document.getElementById('giftHint').textContent =
+        'Pulsa el regalo para abrirlo';
+
+    document.getElementById('modal').classList.add('show');
+}
+let currentPoemPage = 1;
+function revealGift(event) {
+    event.stopPropagation();
+
+    const gift = document.getElementById('gift');
+
+    if (gift.classList.contains('opened')) return;
+
+    gift.classList.add('opened');
+
+    document.getElementById('giftHint').textContent =
+        '¡Tu sorpresa está aquí! ❤️';
+
+    // Música de Reina Pepiada
+    if (currentSurprise === 1) {
+        const reinaSong = document.getElementById('reinaSong');
+        reinaSong.currentTime = 0;
+        reinaSong.volume = 0.5;
+        reinaSong.play().catch(error => console.log(error));
+    }
+
+    // Música del poema
+    if (currentSurprise === 2) {
+        const poemSong = document.getElementById('poemSong');
+        poemSong.currentTime = 0;
+        poemSong.volume = 0.5;
+        poemSong.play().catch(error => console.log(error));
+    }
+
+    setTimeout(() => {
+        document.getElementById('giftStage').style.display = 'none';
+
+        document.getElementById('modalDay').textContent =
+            'Día ' + (currentSurprise + 1);
+
+        document.getElementById('modalTitle').textContent =
+            surprises[currentSurprise][0];
+
+        document.getElementById('modalText').textContent =
+            surprises[currentSurprise][1];
+
+        const isPoem = currentSurprise === 2;
+        const isReina = currentSurprise === 1;
+
+        document.getElementById('poemViewer').style.display =
+            isPoem ? 'block' : 'none';
+
+        document.getElementById('reinaViewer').style.display =
+            isReina ? 'block' : 'none';
+
+        document.getElementById('surpriseImage').style.display =
+            (isPoem || isReina) ? 'none' : 'block';
+
+        document.getElementById('modalText').style.display =
+            (isPoem || isReina) ? 'none' : 'block';
+
+        if (isPoem) {
+            currentPoemPage = 1;
+            document.getElementById('poemPage').src =
+                './poema-1.webp.png';
+
+            document.getElementById('poemPageLabel').textContent = '1 / 6';
+        }
+
+        if (isReina) {
+            currentReinaPage = 1;
+            document.getElementById('reinaPage').src = './reina-1.png';
+
+            document.getElementById('reinaPageLabel').textContent = '1 / 11';
+        }
+
+        document.getElementById('giftContent').style.display = 'block';
+
+    }, 1100);
+}
+function changePoemPage(direction) {
+    currentPoemPage += direction;
+
+    if (currentPoemPage < 1) currentPoemPage = 1;
+    if (currentPoemPage > 6) currentPoemPage = 6;
+
+    document.getElementById('poemPage').src =
+       './poema-' + currentPoemPage + '.png';
+
+    document.getElementById('poemPageLabel').textContent =
+        currentPoemPage + ' / 6';
+}
+let currentReinaPage = 1;
+
+function changeReinaPage(direction) {
+    currentReinaPage += direction;
+
+    if (currentReinaPage < 1) currentReinaPage = 1;
+    if (currentReinaPage > 11) currentReinaPage = 11;
+
+    document.getElementById('reinaPage').src =
+        './reina-' + currentReinaPage + '.png';
+
+    document.getElementById('reinaPageLabel').textContent =
+        currentReinaPage + ' / 11';
+}
+if (currentSurprise === 2) {
+    const poemSong = document.getElementById('poemSong');
+    poemSong.currentTime = 0;
+    poemSong.volume = 0.5;
+    poemSong.play().catch(error => {
+        console.log('No se pudo iniciar la canción:', error);
+    });
+}
     setTimeout(() => {
         document.getElementById('giftStage').style.display = 'none';
 
@@ -567,10 +817,40 @@ function revealGift(event) {
         document.getElementById('modalTitle').textContent = surprises[currentSurprise][0];
         document.getElementById('modalText').textContent = surprises[currentSurprise][1];
 
+        const isPoem = currentSurprise === 2;
+
+        document.getElementById('poemViewer').style.display = isPoem ? 'block' : 'none';
+        document.getElementById('surpriseImage').style.display = isPoem ? 'none' : 'block';
+        document.getElementById('modalText').style.display = isPoem ? 'none' : 'block';
+
+        if (isPoem) {
+            currentPoemPage = 1;
+            document.getElementById('poemPage').src = './poema-1.png';
+            document.getElementById('poemPageLabel').textContent = '1 / 6';
+        }
+
         document.getElementById('giftContent').style.display = 'block';
     }, 1100);
+function closeModal(){
+    document.getElementById('modal').classList.remove('show');
+
+    const poemSong = document.getElementById('poemSong');
+    poemSong.pause();
+    poemSong.currentTime = 0;
+
+    const reinaSong = document.getElementById('reinaSong');
+    reinaSong.pause();
+    reinaSong.currentTime = 0;
+
+    if (currentSurprise === 1) {
+        const christmasSong = document.getElementById('christmasSong');
+        christmasSong.currentTime = 0;
+        christmasSong.volume = 0.5;
+        christmasSong.play().catch(error => {
+            console.log('Error al reanudar Mariah Carey:', error);
+        });
+    }
 }
-function closeModal(){document.getElementById('modal').classList.remove('show')}
 for(let i=0;i<18;i++){const f=document.createElement('div');f.className='snow';f.textContent='❄';f.style.left=Math.random()*100+'vw';f.style.animationDuration=(8+Math.random()*12)+'s';f.style.animationDelay=(-Math.random()*18)+'s';f.style.fontSize=(10+Math.random()*13)+'px';document.body.appendChild(f)}
 function createSnow(){
     let container = document.createElement('div');
@@ -602,7 +882,12 @@ function createSnow(){
 
     setTimeout(()=>container.remove(),7000);
 }</script>
-<audio id="christmasSong" preload="auto">
-    <source src="./mariah-carey.mp3" type="audio/mpeg">
-</audio></body>
+
+<audio id="poemSong" src="./Hasta donde te quiero.mp3" preload="auto"></audio>
+
+<audio id="christmasSong" src="./mariah-carey.mp3" preload="auto"></audio>
+
+<audio id="reinaSong" src="./Reina Pepiada.mp3" preload="auto"></audio>
+
+</body>
 </html>
